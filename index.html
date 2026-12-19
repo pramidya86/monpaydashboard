@@ -20,7 +20,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:1320px;margin:0 auto;padding:0 max(3vw,14px)}
 #access{margin-top:24px}
-.hd [hidden],#dashboard[hidden],#access[hidden]{display:none}
+.hd [hidden],#dashboard[hidden],#dashboard [hidden],#access[hidden]{display:none}
 button,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--c1);outline-offset:2px}
 html{scroll-padding-top:90px}
@@ -54,8 +54,9 @@ html{scroll-padding-top:90px}
 .ringp p{margin:0;text-align:center;font-size:15px;font-weight:600}
 .it li.ms .tx>span::before{content:"Batas payment";margin-right:6px;font-size:11px;font-weight:700;color:#fff;background:var(--c5);border-radius:10px;padding:1px 7px;vertical-align:1px;white-space:nowrap}
 h2{font-size:17px;margin:0 0 12px;font-weight:800}
-.sr{display:grid;grid-template-columns:30px minmax(0,300px) minmax(0,1fr) 52px;gap:10px;align-items:center;width:100%;padding:7px 0;border:0;background:none;text-align:left;cursor:pointer;border-radius:8px}
-.sr:hover .sn{transform:scale(1.08)}
+.sr{display:grid;grid-template-columns:30px minmax(0,300px) minmax(0,1fr) 52px;gap:10px;align-items:center;width:100%;padding:7px 0;border:0;background:none;text-align:left;border-radius:8px}
+button.sr{cursor:pointer}
+button.sr:hover .sn{transform:scale(1.08)}
 .sn{width:30px;height:30px;border-radius:8px;color:#fff;display:grid;place-content:center;font-weight:800;font-size:15px}
 .st{font-size:14.5px;font-weight:600;line-height:1.25}.st small{display:block;font-weight:500;color:var(--mut);font-size:12.5px}
 .mt{height:8px;border-radius:4px;background:var(--soft);overflow:hidden}.mt b{display:block;height:100%;border-radius:4px}
@@ -206,24 +207,25 @@ textarea{width:100%;min-height:110px;border:1px solid var(--line);padding:10px;f
 <header class="hd"><div class="wrap">
  <div class="brand"><i></i><div><b>MONTHLY PAYROLL PROCESS</b><span id="sub">Periode —</span></div></div>
  <i class="brk" aria-hidden="true"></i>
- <div class="per" data-dashboard hidden role="group" aria-label="Periode"><button type="button" class="pnav" id="pPrev" aria-label="Bulan sebelumnya">‹</button><select class="ctl" id="pM" aria-label="Bulan"></select><select class="ctl" id="pY" aria-label="Tahun"></select><button type="button" class="pnav" id="pNext" aria-label="Bulan berikutnya">›</button></div>
- <div class="seg" role="group" aria-label="Filter" data-dashboard hidden><button data-f="all" aria-pressed="true">Semua</button><button data-f="open" aria-pressed="false">Belum</button><button data-f="done" aria-pressed="false">Selesai</button></div>
- <input class="ctl" type="search" id="q" data-dashboard hidden placeholder="Cari aktivitas…" aria-label="Cari aktivitas">
+ <div class="per" role="group" aria-label="Periode"><button type="button" class="pnav" id="pPrev" aria-label="Bulan sebelumnya">‹</button><select class="ctl" id="pM" aria-label="Bulan"></select><select class="ctl" id="pY" aria-label="Tahun"></select><button type="button" class="pnav" id="pNext" aria-label="Bulan berikutnya">›</button></div>
+ <div class="seg" role="group" aria-label="Filter" data-detail hidden><button data-f="all" aria-pressed="true">Semua</button><button data-f="open" aria-pressed="false">Belum</button><button data-f="done" aria-pressed="false">Selesai</button></div>
+ <input class="ctl" type="search" id="q" data-detail hidden placeholder="Cari aktivitas…" aria-label="Cari aktivitas">
  <button class="ctl userb" id="userBtn" type="button"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z"/></svg><span id="userTx">Masuk</span></button>
  <button class="ctl adminb" id="adminBtn" hidden title="Admin · kelola aktivitas" aria-label="Admin · kelola aktivitas"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7zm7.4-2.5.1-1-.1-1 2.1-1.6-2-3.5-2.5 1a7 7 0 0 0-1.7-1L15 3h-4l-.3 2.9a7 7 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11l-.1 1 .1 1-2.1 1.6 2 3.5 2.5-1a7 7 0 0 0 1.7 1L11 21h4l.3-2.9a7 7 0 0 0 1.7-1l2.5 1 2-3.5z"/></svg><span class="adTx">Admin</span></button>
  <button class="ctl theme" id="theme" aria-label="Ganti mode tampilan" title="Ganti mode tampilan"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path id="thIc" fill="currentColor" d=""/></svg><span id="thTx"></span></button>
- <button class="btn" id="copy" data-dashboard hidden>Salin ringkasan</button>
+ <button class="btn" id="copy" data-detail hidden>Salin ringkasan</button>
 </div></header>
 
-<div class="wrap" id="access"><p class="ronote" id="accessMessage" role="status">Masuk dengan akun tim payroll untuk membuka dashboard.</p></div>
+<div class="wrap" id="access"><p class="ronote" id="accessMessage" role="status">Memuat progres…</p></div>
 <div class="wrap" id="dashboard" hidden>
  <section class="sum">
   <div class="panel ringp"><div class="rings"><figure class="rg"><div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--soft)" stroke-width="14"/><g id="arcs"></g></svg><div class="v"><b id="pct">0%</b><span id="cnt"></span></div></div><figcaption>Progres total<small>Tahap 1 – Tahap 6</small></figcaption></figure><figure class="rg pay"><div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--soft)" stroke-width="14"/><g id="marcs"></g></svg><div class="v"><b id="mpct">0%</b><span id="mcnt"></span></div></div><figcaption>Progres s.d <b>Payment</b><small id="mnote">Tahap 1 – Tahap 5 · 04</small></figcaption></figure></div><p id="status" hidden></p></div>
   <div class="panel"><h2>Progres per tahap</h2><div id="rows"></div></div>
  </section>
- <nav class="tabs" id="tabs" role="tablist" aria-label="Tahap payroll"></nav>
- <main id="list" role="tabpanel"></main>
- <footer>Centang aktivitas saat selesai. Progres tersimpan per periode dan dibagikan ke tim payroll. Klik <b>Catatan</b> untuk menambahkan keterangan.</footer>
+ <p class="ronote" id="publicMode" hidden>Mode lihat saja. Masuk dengan akun tim payroll untuk membuka rincian checklist dan catatan.</p>
+ <nav class="tabs" id="tabs" role="tablist" aria-label="Tahap payroll" data-detail hidden></nav>
+ <main id="list" role="tabpanel" data-detail hidden></main>
+ <footer data-detail hidden>Centang aktivitas saat selesai. Progres tersimpan per periode dan dibagikan ke tim payroll. Klik <b>Catatan</b> untuk menambahkan keterangan.</footer>
 </div>
 
 <dialog id="dlg"><h3 id="dlgT">Catatan</h3><p id="dlgS"></p><textarea id="dlgX" placeholder="Tulis catatan…"></textarea>
@@ -279,34 +281,67 @@ const now=new Date();
 let period=`${now.getFullYear()}-${pad(now.getMonth()+1)}`;
 let tab=null,items={},filter='all',q='',me={role:null},mode='loading',errMsg='',loadSeq=0;
 let loadedPeriod='',refreshing=false,pendingWrites=0,writeVersion=0;
+let publicSummary=null;
 const chains={};
 const pLabel=p=>{const [y,m]=p.split('-');return new Intl.DateTimeFormat('id-ID',{month:'long',year:'numeric'}).format(new Date(+y,+m-1,1))};
 const isDone=id=>!!(items[id]&&items[id].done===true);
 let appUsers={};
 const who=id=>!id?'':id==='app:admin'?'Admin':id.startsWith('app:')?((appUsers[id.slice(4)]||{}).name||'User (akun dihapus)'):id==='system'?'Sistem':'Data lama';
 const when=ms=>typeof ms==='number'&&ms>0?fmt.format(new Date(ms)):'';
-function stats(){const per=STAGES.map((st,si)=>({d:ALL.filter(a=>a.si===si&&isDone(a.id)).length,n:ALL.filter(a=>a.si===si).length}));return{per,d:per.reduce((a,b)=>a+b.d,0),md:PRE.filter(a=>isDone(a.id)).length,next:ALL.find(a=>!isDone(a.id))}}
-const stLabel=x=>x.d===x.n?'Selesai':x.d===0?'Belum mulai':'Berjalan';
-const stCls=x=>x.d===x.n?'ok':x.d===0?'':'run';
+function stats(){
+ const per=STAGES.map((st,si)=>{
+  const rows=ALL.filter(a=>a.si===si),payment=PRE.filter(a=>a.si===si);
+  return{title:st.t,d:rows.filter(a=>isDone(a.id)).length,n:rows.length,
+   md:payment.filter(a=>isDone(a.id)).length,mn:payment.length};
+ });
+ return{per,d:per.reduce((a,b)=>a+b.d,0),md:per.reduce((a,b)=>a+b.md,0),next:ALL.find(a=>!isDone(a.id))};
+}
+const stLabel=x=>x.n===0?'Tidak ada aktivitas':x.d===x.n?'Selesai':x.d===0?'Belum mulai':'Berjalan';
+const stCls=x=>x.n>0&&x.d===x.n?'ok':x.d===0?'':'run';
 const pc=(a,b)=>b?Math.round(a/b*100):0;
 
+function renderSummary(per,detail){
+ const total=per.reduce((sum,row)=>sum+row.n,0),done=per.reduce((sum,row)=>sum+row.d,0);
+ const payment=per.reduce((sum,row)=>sum+row.mn,0),paid=per.reduce((sum,row)=>sum+row.md,0);
+ $('#pct').textContent=pc(done,total)+'%';$('#cnt').textContent=`${done} / ${total}`;
+ $('#mpct').textContent=pc(paid,payment)+'%';$('#mcnt').textContent=`${paid} / ${payment}`;
+ const paymentLabel=detail?'Tahap 1 – Tahap 5 · '+(ALL.find(a=>a.id===MILE)?.n||'04'):'Tahap 1 – Tahap 5';
+ $('#mnote').textContent=payment>0&&paid===payment?'Siap payment ✓':paymentLabel;
+ const ring=(g,totalCount,countKey,doneKey)=>{
+  const circumference=2*Math.PI*50;let offset=0;
+  $(g).innerHTML=totalCount?per.map((row,si)=>{
+   const length=row[doneKey]/totalCount*circumference;
+   const segment=`<circle cx="60" cy="60" r="50" fill="none" stroke="${K(si)}" stroke-width="14" stroke-dasharray="${Math.max(length-(length>1?1:0),0)} ${circumference}" stroke-dashoffset="${-offset}"/>`;
+   offset+=row[countKey]/totalCount*circumference;
+   return row[doneKey]?segment:'';
+  }).join(''):'';
+ };
+ ring('#arcs',total,'n','d');ring('#marcs',payment,'mn','md');
+ $('#rows').innerHTML=per.map((x,si)=>{
+  const pct=pc(x.d,x.n);
+  const row=`<span class="sn" style="background:${K(si)}">${si+1}</span><span class="st">${esc(x.title)}<small>${x.d}/${x.n} aktivitas · ${stLabel(x)}</small></span><span class="mt"><b style="width:${pct}%;background:${K(si)}"></b></span><span class="sp" style="color:${K(si)}">${pct}%</span>`;
+  return detail?`<button class="sr" data-go="${si+1}">${row}</button>`:`<div class="sr">${row}</div>`;
+ }).join('');
+ const st=$('#status');
+ st.className='warn';st.textContent=errMsg;st.hidden=!errMsg;
+}
+
 function render(){
- const signedIn=canTick(),ready=signedIn&&STAGES.length>0;
+ const detail=canTick()&&loadedPeriod===period&&STAGES.length>0;
+ const summary=publicSummary?.period===period?publicSummary.stages:null;
+ const ready=detail||!!summary;
  $('#access').hidden=ready;
- $('#accessMessage').textContent=errMsg||(signedIn||mode==='loading'
-  ?'Memuat dashboard…':'Masuk dengan akun tim payroll untuk membuka dashboard.');
+ $('#accessMessage').textContent=errMsg||'Memuat progres…';
  $('#dashboard').hidden=!ready;
- document.querySelectorAll('[data-dashboard]').forEach(el=>{el.hidden=!ready});
- $('#adminBtn').hidden=!ready||!isAdminSess();
- $('#sub').textContent=ready?'Periode '+pLabel(period):'';
+ document.querySelectorAll('[data-detail]').forEach(el=>{el.hidden=!detail});
+ $('#publicMode').hidden=detail;
+ $('#adminBtn').hidden=!detail||!isAdminSess();
+ $('#sub').textContent='Periode '+pLabel(period);
  if(!ready)return;
- const S=stats(),pct=pc(S.d,TOTAL),nx=S.next&&S.next.id;
- $('#pct').textContent=pct+'%';$('#cnt').textContent=`${S.d} / ${TOTAL}`;
- $('#mpct').textContent=pc(S.md,PRE.length)+'%';$('#mcnt').textContent=`${S.md} / ${PRE.length}`;
- $('#mnote').textContent=S.md===PRE.length?'Siap payment ✓':'Tahap 1 – Tahap 5 · '+((ALL.find(a=>a.id===MILE)||{n:'04'}).n);
- const ring=(g,set)=>{const C=2*Math.PI*50,T=set.length;let off=0;$(g).innerHTML=STAGES.map((st,si)=>{const own=set.filter(a=>a.si===si),d=own.filter(a=>isDone(a.id)).length,len=d/T*C;const c=`<circle cx="60" cy="60" r="50" fill="none" stroke="${K(si)}" stroke-width="14" stroke-dasharray="${Math.max(len-(len>1?1:0),0)} ${C}" stroke-dashoffset="${-off}"/>`;off+=own.length/T*C;return d?c:''}).join('')};
- ring('#arcs',ALL);ring('#marcs',PRE);
- $('#rows').innerHTML=S.per.map((x,si)=>`<button class="sr" data-go="${si+1}"><span class="sn" style="background:${K(si)}">${si+1}</span><span class="st">${esc(STAGES[si].t)}<small>${x.d}/${x.n} aktivitas · ${stLabel(x)}</small></span><span class="mt"><b style="width:${x.d/x.n*100}%;background:${K(si)}"></b></span><span class="sp" style="color:${K(si)}">${pc(x.d,x.n)}%</span></button>`).join('');
+ const S=detail?stats():null;
+ renderSummary(detail?S.per:summary,detail);
+ if(!detail)return;
+ const nx=S.next&&S.next.id;
  const ql=q.toLowerCase(),lock=mode!=='shared'||loadedPeriod!==period;
  const match=a=>(filter==='all'||(filter==='done')===isDone(a.id))&&(!ql||a.t.toLowerCase().includes(ql)||((items[a.id]&&items[a.id].note)||'').toLowerCase().includes(ql));
  if(tab===null)tab=S.next?S.next.si:0;
@@ -322,8 +357,6 @@ function render(){
    const note=it.note?`<small class="note">📝 ${esc(it.note)}</small>`:'';
    return`<li class="${d?'done':''}${a.id===nx?' nx':''}${a.id===MILE?' ms':''}"><label><input type="checkbox" data-id="${a.id}"${d?' checked':''}${lock?' disabled':''} aria-label="${esc(a.t)}"><span class="n">${a.n}</span><span class="tx"><span>${esc(a.t)}</span>${meta}${note}</span></label><span class="nbs"><button class="nb" data-note="${a.id}"${lock?' disabled':''}>${it.note?'Ubah catatan':'Catatan'}</button></span></li>`}).join('')}</ul>`:`<p class="empty">${filter==='open'&&!ql?'Semua aktivitas di tahap ini sudah selesai.':filter==='done'&&!ql?'Belum ada aktivitas selesai di tahap ini.':'Tidak ada aktivitas yang cocok di tahap ini.'}</p>`}
   <div class="pager">${si>0?`<button class="btn ghost" data-tab="${si-1}">← Tahap ${si}</button>`:'<span></span>'}${si<5?`<button class="btn ghost" data-tab="${si+1}">Tahap ${si+2} →</button>`:''}</div></section>`;
- const st=$('#status'),warn=errMsg||(mode==='loading'?'Memuat periode…':'');
- st.className='warn';st.textContent=warn;st.hidden=!warn;
 }
 
 const CFG=window.PAYROLL_CONFIG||{},TK='payroll-token';
@@ -361,13 +394,13 @@ async function api(method,url,body){
  throw new Error('Tidak dikenal: '+p);
 }
 function clearSession(){
- setTok('');loadSeq++;refreshing=false;me={role:null};mode='signed-out';errMsg='';loadedPeriod='';
+ setTok('');loadSeq++;refreshing=false;me={role:null};mode='loading';errMsg='';loadedPeriod='';lastSnapshot='';
  items={};acts={};STAGES=[];BASE=[];BASE_IDS.clear();rebuild();
  appUsers={};usersFull=[];hist=[];hState='idle';
  if(adm.open)adm.close();
  if(dlg.open)dlg.close();
  for(const id of ['list','rows','tabs','adList','uList','hList'])document.getElementById(id).replaceChildren();
- render();syncUserBtn();
+ render();syncUserBtn();refreshAll(true);
 }
 function onAuthLost(e){if(e&&e.status===401){clearSession();toast('Sesi Anda berakhir. Silakan masuk lagi.');return true}return false}
 function save(id,patch,label){
@@ -623,13 +656,20 @@ $('#theme').addEventListener('click',()=>applyTheme(document.documentElement.dat
 let lastSnapshot='',lastAppliedWrite=0;
 async function refreshAll(force=false){
  const session=tok();
- if(!session||pendingWrites||(!force&&refreshing))return;
+ if(!sb||(session&&pendingWrites)||(!force&&refreshing))return;
  const request=++loadSeq,requestedPeriod=period,version=writeVersion;
  refreshing=true;
  try{
-  const snapshot=await rpc('pr_snapshot',{p_period:requestedPeriod});
-  if(request!==loadSeq||session!==tok()||version!==writeVersion)return;
+  const snapshot=await rpc(session?'pr_snapshot':'pr_public_summary',{p_period:requestedPeriod},!!session);
+  if(request!==loadSeq||requestedPeriod!==period||session!==tok()||(session&&version!==writeVersion))return;
   const serialized=JSON.stringify(snapshot);
+  if(!session){
+   if(!Array.isArray(snapshot)||snapshot.length!==6)throw new Error('Ringkasan belum tersedia.');
+   if(!force&&mode==='public'&&publicSummary?.period===requestedPeriod&&lastSnapshot===serialized)return;
+   publicSummary={period:requestedPeriod,stages:snapshot};
+   lastSnapshot=serialized;mode='public';errMsg='';render();
+   return;
+  }
   if(!force&&mode==='shared'&&loadedPeriod===requestedPeriod&&lastSnapshot===serialized&&lastAppliedWrite===version)return;
   if(snapshot.catalogue?.stages?.length!==6)throw new Error('Katalog belum tersedia.');
   lastSnapshot=serialized;lastAppliedWrite=version;
@@ -640,12 +680,11 @@ async function refreshAll(force=false){
   if(adm.open&&!$('#vSet').hidden)loadUsersFull();
   if(adm.open&&!$('#vHist').hidden)subHist();
  }catch(e){
-  if(request!==loadSeq||session!==tok()||onAuthLost(e))return;
+  if(request!==loadSeq||requestedPeriod!==period||session!==tok()||(session&&onAuthLost(e)))return;
   mode='stale';errMsg='Data bersama tidak dapat dimuat. Mencoba lagi otomatis…';render();
  }finally{if(request===loadSeq)refreshing=false}
 }
 
-mode=tok()?'loading':'signed-out';
 if(!sb){
  errMsg='Layanan database sedang disiapkan.';
  $('#userBtn').disabled=true;
