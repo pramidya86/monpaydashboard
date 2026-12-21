@@ -202,6 +202,63 @@ textarea{width:100%;min-height:110px;border:1px solid var(--line);padding:10px;f
 @media(max-width:1100px){.ringp{min-width:360px}.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.hd{position:static}.hd .wrap{gap:8px}.per{flex:1 1 100%}.per #pM{flex:1}.btn#copy{flex:1 1 40%}.userb{flex:1 1 40%;justify-content:center}.theme{flex:0 0 auto}.seg{flex:1 1 100%;order:8}#toast{left:12px;right:12px;transform:none;max-width:none}#toast span{flex:1}.seg button{flex:1}#toast button{flex:none}.sum{grid-template-columns:minmax(0,1fr)}.ringp{min-width:0}.rings{gap:12px}.tabs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.tb{flex:0 0 72%;scroll-snap-align:start}#list ul.it{columns:1}#q{width:100%;order:9}.brand{width:100%}.sr{grid-template-columns:30px minmax(0,1fr) 52px}.sr .mt{grid-column:2/4;grid-row:2}}
 @media(prefers-reduced-motion:no-preference){.mt b,.ring circle{transition:width .5s,stroke-dashoffset .6s}.sn{transition:transform .15s}}
+#edlg{width:min(980px,96vw);max-height:92vh;padding:0;overflow:hidden}
+#edlg[open]{display:flex;flex-direction:column}
+#edlg .eh{padding:20px 22px 8px;flex:none;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+#edlg .eh p{margin:3px 0 0;color:var(--mut);font-size:14px}
+.elock{font-size:12px;color:var(--mut);white-space:nowrap;font-weight:600}
+.etools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:0 22px 8px;flex:none}
+.etools .ctl{flex:1;min-width:180px;height:40px}
+.eseg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.eseg button{height:38px;border:0;background:none;padding:0 12px;cursor:pointer;font-size:13px;font-weight:600;color:var(--mut);display:flex;align-items:center;gap:6px}
+.eseg button[aria-pressed=true]{background:var(--soft);color:var(--ink)}
+.edot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.einfo{padding:0 22px 6px;font-size:12.5px;color:var(--mut);flex:none;margin:0}
+.eold{margin:0 22px 8px;padding:8px 12px;border-radius:8px;background:var(--soft);font-size:13.5px;flex:none;border-left:3px solid var(--mut)}
+.eold b{display:block;font-size:12px;color:var(--mut)}
+.ewrap{flex:1;min-height:140px;overflow:auto;margin:0 22px;border:1px solid var(--line);border-radius:10px}
+.etb{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}
+.etb th{position:sticky;top:0;background:var(--soft);text-align:left;font-size:12.5px;color:var(--mut);font-weight:700;padding:9px 8px;border-bottom:1px solid var(--line);z-index:1}
+.etb td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere;line-height:1.4}
+.etb td small{display:block;color:var(--mut);font-size:11.5px;margin-top:3px}
+.etb tr.ed td{background:color-mix(in srgb,var(--c1) 10%,var(--card))}
+.etb tr.dn td.em{color:var(--mut)}
+.etb input{width:100%;height:36px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:0 8px;font-size:14px}
+.etb tfoot td{background:var(--soft);border-bottom:0;position:sticky;bottom:0;z-index:1}
+.etb tfoot td{vertical-align:middle}
+.etb .eempty{text-align:center;padding:22px 12px;color:var(--mut)}
+.stp{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap;cursor:pointer;font-family:inherit}
+.stp.s0{background:#FBEAF0;color:#993556;border:1px solid #ED93B1}.stp.s0:hover{background:#F4C0D1}
+.stp.s1{background:#EAF3DE;color:#27500A;border:1px solid #97C459}.stp.s1:hover{background:#C0DD97}
+.stp:disabled{cursor:default}
+.eact{display:flex;gap:4px;justify-content:flex-end}
+.eib{width:34px;height:34px;border:1px solid var(--line);background:var(--card);border-radius:8px;cursor:pointer;display:inline-grid;place-content:center;color:var(--ink);padding:0}
+.eib:hover:not(:disabled){border-color:var(--ink)}
+.eib:disabled{opacity:.35;cursor:not-allowed}
+.eib.ed{color:var(--c1)}.eib.ok{color:var(--c2)}.eib.dl{color:var(--c6)}
+.etb tr.arm td{background:color-mix(in srgb,var(--c6) 12%,var(--card))}
+.epop{position:absolute;z-index:5;width:280px;max-width:calc(100% - 16px);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 12px 32px rgb(0 0 0/.35)}
+.epop[hidden]{display:none}
+.epop p{margin:0}.epop .pt{font-weight:800;font-size:15px}.epop .ps{color:var(--mut);font-size:13px;margin:3px 0 12px;overflow-wrap:anywhere}
+.epop .pb{display:flex;gap:8px;justify-content:flex-end}.epop .btn{height:36px;font-size:13px;padding:0 14px}
+.epop .yes{background:var(--c6);color:#fff}
+.eaddb{height:36px;padding:0 14px;font-size:13px;white-space:nowrap}
+.efoot{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 22px 16px;flex:none}
+.eerr{color:var(--c6);font-size:13px;font-weight:600;min-height:1em;margin:0}
+.ehint{font-size:12px;color:var(--mut)}
+.esum{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+.esum b{font-size:12px;font-weight:700;padding:1px 9px;border-radius:999px;white-space:nowrap}
+.esum .e0{background:#FBEAF0;color:#993556;border:1px solid #ED93B1}.esum .e1{background:#EAF3DE;color:#27500A;border:1px solid #97C459}
+@media(max-width:700px){
+ .elock{display:none}
+ .etb colgroup,.etb thead{display:none}
+ .etb,.etb tbody,.etb tfoot,.etb tr,.etb td{display:block;width:100%}
+ .etb tr{border-bottom:1px solid var(--line);padding:6px 4px}
+ .etb td{border:0;padding:4px 6px}
+ .etb td[data-l]::before{content:attr(data-l);display:block;font-size:11.5px;color:var(--mut);font-weight:700}
+ .etb tfoot td{position:static}
+ .eact{justify-content:flex-start}
+}
 </style></head><body>
 
 <header class="hd"><div class="wrap">
@@ -230,6 +287,26 @@ textarea{width:100%;min-height:110px;border:1px solid var(--line);padding:10px;f
 
 <dialog id="dlg"><h3 id="dlgT">Catatan</h3><p id="dlgS"></p><textarea id="dlgX" placeholder="Tulis catatan…"></textarea>
  <div class="acts"><button class="btn ghost" id="dlgC">Batal</button><button class="btn" id="dlgOk">Simpan</button></div></dialog>
+<dialog id="edlg" aria-labelledby="eT">
+ <div class="eh"><div><h3 id="eT">Catatan</h3><p id="eS"></p></div><span class="elock">🔒 Admin &amp; user payroll</span></div>
+ <div class="eold" id="eOld" hidden><b>Catatan lama</b><span id="eOldT"></span></div>
+ <div class="etools"><input class="ctl" id="eQ" type="search" placeholder="Cari NIP, nama, atau permasalahan…" aria-label="Cari catatan">
+  <div class="eseg" role="group" aria-label="Filter status"><button type="button" data-ef="all" aria-pressed="true">Semua</button><button type="button" data-ef="0" aria-pressed="false"><i class="edot" style="background:#D4537E"></i>Belum</button><button type="button" data-ef="1" aria-pressed="false"><i class="edot" style="background:#639922"></i>Sudah</button></div></div>
+ <p class="einfo" id="eInfo" aria-live="polite" aria-atomic="true"></p>
+ <div class="ewrap"><table class="etb">
+  <colgroup><col style="width:42px"><col style="width:110px"><col style="width:170px"><col><col style="width:170px"><col style="width:100px"></colgroup>
+  <thead><tr><th>No</th><th>NIP</th><th>Nama</th><th>Permasalahan</th><th>Status perbaikan</th><th style="text-align:right">Aksi</th></tr></thead>
+  <tbody id="eBody"></tbody>
+  <tfoot><tr><td data-l="Tambah">＋</td>
+   <td data-l="NIP"><input id="eN" placeholder="NIP" maxlength="30" aria-label="NIP baru" inputmode="numeric" autocomplete="off"></td>
+   <td data-l="Nama"><input id="eM" placeholder="Nama" maxlength="100" aria-label="Nama baru" autocomplete="off"></td>
+   <td data-l="Permasalahan" colspan="2"><input id="eP" placeholder="Permasalahan" maxlength="500" aria-label="Permasalahan baru" autocomplete="off"></td>
+   <td><div class="eact"><button type="button" class="btn eaddb" id="eAdd">Tambah</button></div></td></tr></tfoot>
+ </table></div>
+ <p class="eerr" id="eErr" role="alert" style="padding:6px 22px 0"></p>
+ <div class="epop" id="ePop" role="alertdialog" aria-labelledby="ePopT" aria-describedby="ePopS" hidden><p class="pt" id="ePopT">Hapus catatan ini?</p><p class="ps" id="ePopS"></p><div class="pb"><button type="button" class="btn ghost" id="ePopC">Batal</button><button type="button" class="btn yes" id="ePopY">Ya, hapus</button></div></div>
+ <div class="efoot"><span class="ehint">Klik status untuk mengganti Belum ↔ Sudah. Edit &amp; hapus terkunci bila sudah diperbaiki.</span><button type="button" class="btn ghost" id="eClose">Tutup</button></div>
+</dialog>
 <dialog id="login" aria-labelledby="lgH"><form id="lgForm"><h3 id="lgH">Login Admin</h3><p>Masukkan User ID dan password untuk mengelola aktivitas.</p>
  <label class="fl" for="lgU">User ID</label><input class="ctl" id="lgU" autocomplete="username" autocapitalize="off" spellcheck="false" required>
  <label class="fl" for="lgP">Password</label><div class="pw"><input class="ctl" id="lgP" type="password" autocomplete="current-password" required><button type="button" class="pwt" id="lgShow" aria-label="Tampilkan password">Lihat</button></div>
@@ -363,8 +440,8 @@ function render(){
   <div class="cp"><span class="mt"><b style="width:${pc(x.d,x.n)}%"></b></span><span>${pc(x.d,x.n)}%</span><em class="tag ${stCls(x)}" style="font-style:normal">${x.d}/${x.n} · ${stLabel(x)}</em></div>
   ${rows.length?`<ul class="it">${rows.map(a=>{const it=periodItems[a.id]||{},d=isDone(a.id);
    const meta=d?`<small>✓ ${esc(who(it.by)||'Selesai')}${when(it.at)?' · '+esc(when(it.at)):''}</small>`:'';
-   const note=it.note?`<small class="note">📝 ${esc(it.note)}</small>`:'';
-   return`<li class="${d?'done':''}${a.id===nx?' nx':''}${a.id===MILE?' ms':''}"><label><input type="checkbox" data-id="${a.id}"${d?' checked':''}${lock?' disabled':''} aria-label="${esc(a.t)}"><span class="n">${a.n}</span><span class="tx"><span>${esc(a.t)}</span>${meta}${note}</span></label><span class="nbs"><button class="nb" data-note="${a.id}"${lock?' disabled':''}>${it.note?'Ubah catatan':'Catatan'}</button></span></li>`}).join('')}</ul>`:`<p class="empty">${filter==='open'&&!ql?'Semua aktivitas di tahap ini sudah selesai.':filter==='done'&&!ql?'Belum ada aktivitas selesai di tahap ini.':'Tidak ada aktivitas yang cocok di tahap ini.'}</p>`}
+   const note=(it.note?`<small class="note">📝 ${esc(it.note)}</small>`:'')+entSummary(a.id);
+   return`<li class="${d?'done':''}${a.id===nx?' nx':''}${a.id===MILE?' ms':''}"><label><input type="checkbox" data-id="${a.id}"${d?' checked':''}${lock?' disabled':''} aria-label="${esc(a.t)}"><span class="n">${a.n}</span><span class="tx"><span>${esc(a.t)}</span>${meta}${note}</span></label><span class="nbs"><button class="nb" data-note="${a.id}"${lock?' disabled':''}>${entCounts?entBtnLabel(a.id):it.note?'Ubah catatan':'Catatan'}</button></span></li>`}).join('')}</ul>`:`<p class="empty">${filter==='open'&&!ql?'Semua aktivitas di tahap ini sudah selesai.':filter==='done'&&!ql?'Belum ada aktivitas selesai di tahap ini.':'Tidak ada aktivitas yang cocok di tahap ini.'}</p>`}
   <div class="pager">${si>0?`<button class="btn ghost" data-tab="${si-1}">← Tahap ${si}</button>`:'<span></span>'}${si<5?`<button class="btn ghost" data-tab="${si+1}">Tahap ${si+2} →</button>`:''}</div></section>`;
 }
 
@@ -372,7 +449,7 @@ const CFG=window.PAYROLL_CONFIG||{},TK='payroll-token';
 const sb=(window.supabase&&CFG.SUPABASE_URL&&CFG.SUPABASE_KEY)?window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_KEY,{auth:{persistSession:false,autoRefreshToken:false}}):null;
 const tok=()=>{try{return sessionStorage.getItem(TK)||''}catch(e){return''}};
 const setTok=t=>{try{t?sessionStorage.setItem(TK,t):sessionStorage.removeItem(TK)}catch(e){}};
-function sbErr(error){const e=new Error((error&&error.message)||'Gagal terhubung ke database.');e.status=error&&error.code==='28000'?401:error&&error.code==='42501'?403:400;return e}
+function sbErr(error){const e=new Error((error&&error.message)||'Gagal terhubung ke database.');e.code=error?.code;e.status=error&&error.code==='28000'?401:error&&error.code==='42501'?403:400;return e}
 async function rpc(fn,args,withTok=true){
  if(!sb)throw Object.assign(new Error('Supabase belum diatur.'),{status:0});
  const {data,error}=await sb.rpc(fn,withTok?{p_token:tok(),...args}:args);
@@ -408,6 +485,8 @@ function clearSession(){
  appUsers={};usersFull=[];hist=[];hState='idle';
  if(adm.open)adm.close();
  if(dlg.open)dlg.close();
+ if(edlg.open)edlg.close();
+ entCounts=null;
  for(const id of ['list','rows','tabs','adList','uList','hList'])document.getElementById(id).replaceChildren();
  render();syncUserBtn();refreshAll(true);
 }
@@ -451,6 +530,7 @@ $('#list').addEventListener('click',e=>{
  const pg=e.target.closest('[data-tab]');if(pg){goTab(+pg.dataset.tab,true);$('#tabs').scrollIntoView({behavior:'smooth',block:'start'});return}
  const b=e.target.closest('[data-note]');if(!b)return;
  if(!canTick()){toast('Hanya admin dan user payroll yang dapat menulis catatan.');return}
+ if(entCounts){openEnt(b.dataset.note);return}
  noteId=b.dataset.note;const a=ALL.find(x=>x.id===noteId);
  $('#dlgT').textContent=`Catatan · Tahap ${a.si+1} · ${a.n}`;$('#dlgS').textContent=a.t;$('#dlgX').value=(items[noteId]&&items[noteId].note)||'';
  if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');$('#dlgX').focus();
@@ -462,6 +542,130 @@ $('#dlgOk').addEventListener('click',()=>{
  if(v!==(cur.note||''))save(noteId,{note:v},lab(ALL.find(x=>x.id===noteId)));
  closeDlg();
 });
+const EST=['Belum diperbaiki','Sudah diperbaiki'];
+const SVG=p=>`<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const IC={s0:SVG('<circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/>'),s1:SVG('<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>'),ed:SVG('<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/>'),dl:SVG('<path d="M4 7h16M10 11v6M14 11v6M5 7l1 13h12l1-13M9 7V4h6v3"/>'),ok:SVG('<path d="M5 12l5 5L20 7"/>'),cx:SVG('<path d="M6 6l12 12M18 6L6 18"/>')};
+let entCounts=null,entCur=null,entRows=[],entEd=null,entF='all',entQ='',entArm=null,entBusy=false;
+let entReadSeq=0;
+const edlg=$('#edlg'),eErr=m=>{$('#eErr').textContent=m||''};
+const stPill=s=>`${IC['s'+s]}${EST[s]}`;
+function entSummary(id){const c=entCounts?.[id];if(!c||!c.n)return'';const o=c.open||0,d=c.n-o;return`<span class="esum">${o?`<b class="e0">${o} belum diperbaiki</b>`:''}${d?`<b class="e1">${d} sudah diperbaiki</b>`:''}</span>`}
+function entBtnLabel(id){const c=entCounts?.[id];return c&&c.n?`Catatan (${c.n})`:'Catatan'}
+function openEnt(id){
+ if(!canTick()||mode!=='shared'||loadedPeriod!==period)return;
+ const a=ALL.find(x=>x.id===id);if(!a)return;
+ entCur=id;entEd=null;entArm=null;entF='all';entQ='';entRows=[];
+ $('#eT').textContent=`Catatan · Tahap ${a.si+1} · ${a.n}`;$('#eS').textContent=a.t;
+ const old=(items[id]&&items[id].note)||'';$('#eOld').hidden=!old;$('#eOldT').textContent=old;
+ $('#eQ').value='';edlg.querySelectorAll('[data-ef]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ef==='all'));
+ ['eN','eM','eP'].forEach(k=>$('#'+k).value='');eErr('');
+ $('#eInfo').textContent='Memuat catatan…';$('#eBody').innerHTML='';
+ if(edlg.showModal)edlg.showModal();else edlg.setAttribute('open','');
+ loadEnt();
+}
+async function loadEnt(){
+ if(!edlg.open||!entCur||entBusy||entEd||entArm)return;
+ const request=++entReadSeq,item=entCur,p=period,session=tok();
+ const isCurrent=()=>request===entReadSeq&&edlg.open&&item===entCur&&p===period&&session===tok();
+ try{
+  const rows=await rpc('pr_entries',{p_period:p,p_item:item});
+  if(!isCurrent()||entEd||entArm)return;
+  if(JSON.stringify(rows)===JSON.stringify(entRows)&&$('#eBody').innerHTML)return;
+  entRows=rows;drawEnt();
+ }catch(e){
+  if(isCurrent()&&!onAuthLost(e))$('#eInfo').textContent='Catatan tidak dapat dimuat: '+(e.message||'coba lagi.');
+ }
+}
+function drawEnt(){
+ if(!edlg.open)return;
+ const q=entQ.toLowerCase(),rows=entRows.map((e,i)=>({...e,no:i+1})).filter(e=>(entF==='all'||e.status===+entF)&&(!q||(e.nip+' '+e.nama+' '+e.masalah).toLowerCase().includes(q)));
+ const keepFocus=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#eBody tr.ed')?document.activeElement.id:null;
+ $('#eBody').innerHTML=rows.map(e=>{
+  if(e.id===entEd)return`<tr class="ed"><td data-l="No">${e.no}</td><td data-l="NIP"><input id="xN" value="${esc(e.nip)}" maxlength="30" aria-label="Edit NIP"></td><td data-l="Nama"><input id="xM" value="${esc(e.nama)}" maxlength="100" aria-label="Edit nama"></td><td data-l="Permasalahan"><input id="xP" value="${esc(e.masalah)}" maxlength="500" aria-label="Edit permasalahan"></td><td data-l="Status perbaikan"><button type="button" class="stp s${e.status}" disabled>${stPill(e.status)}</button></td><td><div class="eact"><button type="button" class="eib ok" data-esv="${esc(e.id)}" title="Simpan" aria-label="Simpan">${IC.ok}</button><button type="button" class="eib" data-ecx="1" title="Batal" aria-label="Batal">${IC.cx}</button></div></td></tr>`;
+  const lk=e.status===1,arm=entArm===e.id;
+  return`<tr class="${lk?'dn':''}${arm?' arm':''}"><td data-l="No">${e.no}</td><td data-l="NIP">${esc(e.nip)}</td><td data-l="Nama">${esc(e.nama)}</td><td data-l="Permasalahan" class="em">${esc(e.masalah)}<small>${esc(who(e.by)||'')}${e.at?' · '+esc(when(e.at)):''}</small></td><td data-l="Status perbaikan"><button type="button" class="stp s${e.status}" data-est="${esc(e.id)}" aria-label="Ubah status ${esc(e.nama)}, sekarang ${EST[e.status]}">${stPill(e.status)}</button></td><td><div class="eact"><button type="button" class="eib ed" data-eed="${esc(e.id)}"${lk?' disabled':''} title="${lk?'Tidak bisa diedit: sudah diperbaiki':'Edit'}" aria-label="Edit ${esc(e.nama)}">${IC.ed}</button><button type="button" class="eib dl" data-edl="${esc(e.id)}"${lk?' disabled':''} title="${lk?'Tidak bisa dihapus: sudah diperbaiki':'Hapus'}" aria-label="Hapus ${esc(e.nama)}">${IC.dl}</button></div></td></tr>`}).join('')||`<tr><td colspan="6" class="eempty">${entRows.length?'Tidak ada catatan yang cocok.':'Belum ada catatan. Tambahkan di baris bawah.'}</td></tr>`;
+ const o=entRows.filter(e=>e.status===0).length;
+ $('#eInfo').textContent=`${entRows.length} catatan · ${o} belum diperbaiki · ${entRows.length-o} sudah diperbaiki`;
+ if(entEd){const f=$('#'+(keepFocus||'xP'));if(f)f.focus()}
+ posPop();
+}
+async function entRun(fn,args,okMsg){
+ if(!edlg.open||entBusy||!canTick()||loadedPeriod!==period)return false;
+ entBusy=true;
+ const request=++entReadSeq,session=tok();
+ const isCurrent=()=>request===entReadSeq&&edlg.open&&session===tok();
+ try{
+  await trackWrite(rpc(fn,args));
+  if(!isCurrent())return false;
+  entEd=null;eErr('');
+  if(okMsg)toast(okMsg);
+  return true;
+ }catch(e){
+  if(isCurrent()&&!onAuthLost(e))eErr(e.message||'Gagal menyimpan.');
+  return false;
+ }finally{
+  entBusy=false;
+  if(session===tok()){loadEnt();refreshAll()}
+ }
+}
+const entryLabel=()=>lab(ALL.find(x=>x.id===entCur));
+const vEnt=(n,m,p)=>{if(!n||!m||!p)return'Isi NIP, Nama, dan Permasalahan.';if(!/^[0-9A-Za-z.\-]{1,30}$/.test(n))return'NIP hanya boleh huruf/angka (maks. 30).';return''};
+async function entAdd(){
+ if(entBusy)return;
+ const n=$('#eN').value.trim(),m=$('#eM').value.replace(/\s+/g,' ').trim(),p=$('#eP').value.replace(/\s+/g,' ').trim(),bad=vEnt(n,m,p);
+ if(bad){eErr(bad);return}
+ const saved=await entRun('pr_entry_add',{p_period:period,p_item:entCur,p_nip:n,p_nama:m,p_masalah:p,p_label:entryLabel()},'Catatan ditambahkan.');
+ if(saved){['eN','eM','eP'].forEach(k=>$('#'+k).value='');$('#eN').focus()}
+}
+async function entSaveEd(id){
+ if(entBusy)return;
+ const n=$('#xN').value.trim(),m=$('#xM').value.replace(/\s+/g,' ').trim(),p=$('#xP').value.replace(/\s+/g,' ').trim(),bad=vEnt(n,m,p);
+ if(bad){eErr(bad);return}
+ const cur=entRows.find(e=>e.id===id);if(!cur)return;
+ if(cur.nip===n&&cur.nama===m&&cur.masalah===p){entEd=null;drawEnt();return}
+ await entRun('pr_entry_update',{p_id:id,p_nip:n,p_nama:m,p_masalah:p,p_label:entryLabel()},'Catatan diperbarui.');
+}
+/* Konfirmasi hapus (kotak kecil di dekat tombol hapus) */
+const armBtn=id=>id?[...edlg.querySelectorAll('[data-edl]')].find(b=>b.dataset.edl===id):null;
+function posPop(){
+ const P=$('#ePop'),b=armBtn(entArm),cur=entArm&&entRows.find(x=>x.id===entArm);
+ if(!b||!cur){P.hidden=true;return}
+ $('#ePopS').textContent=`NIP ${cur.nip} · ${cur.nama}`;P.hidden=false;
+ const dr=edlg.getBoundingClientRect(),br=b.getBoundingClientRect(),pw=P.offsetWidth,ph=P.offsetHeight;
+ const left=Math.max(8,Math.min(br.right-dr.left-pw,dr.width-pw-8));
+ let top=br.bottom-dr.top+6;if(top+ph>dr.height-8)top=br.top-dr.top-ph-6;
+ P.style.left=left+'px';P.style.top=Math.max(8,top)+'px';
+}
+function closePop(focus){const id=entArm;entArm=null;$('#ePop').hidden=true;drawEnt();if(focus){const b=armBtn(id);if(b)b.focus()}}
+$('#ePopC').addEventListener('click',()=>closePop(true));
+$('#ePopY').addEventListener('click',async()=>{const cur=entRows.find(x=>x.id===entArm);entArm=null;$('#ePop').hidden=true;if(cur)await entRun('pr_entry_delete',{p_id:cur.id,p_label:entryLabel()},'Catatan dihapus.');else drawEnt()});
+edlg.addEventListener('cancel',e=>{if(entArm){e.preventDefault();closePop(true)}});
+edlg.addEventListener('keydown',e=>{if(e.key==='Escape'&&entArm){e.preventDefault();e.stopPropagation();closePop(true)}});
+edlg.addEventListener('pointerdown',e=>{if(entArm&&!e.target.closest('#ePop')&&!e.target.closest('[data-edl]'))closePop(false)});
+edlg.querySelector('.ewrap').addEventListener('scroll',()=>{if(entArm)posPop()});
+window.addEventListener('resize',()=>{if(entArm)posPop()});
+$('#eBody').addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b||b.disabled||entBusy)return;const d=b.dataset;
+ if(d.est){const cur=entRows.find(x=>x.id===d.est);if(!cur)return;if(entEd===cur.id)entEd=null;entArm=null;await entRun('pr_entry_status',{p_id:cur.id,p_status:cur.status?0:1,p_label:entryLabel()});return}
+ if(d.eed){entEd=d.eed;entArm=null;eErr('');drawEnt();return}
+ if(d.esv){await entSaveEd(d.esv);return}
+ if(d.ecx){entEd=null;eErr('');drawEnt();return}
+ if(d.edl){entArm=d.edl;entEd=null;eErr('');drawEnt();const c=$('#ePopC');if(c)c.focus()}
+});
+$('#eBody').addEventListener('keydown',e=>{if(!entEd)return;if(e.key==='Enter'){e.preventDefault();entSaveEd(entEd)}if(e.key==='Escape'){e.preventDefault();e.stopPropagation();entEd=null;drawEnt()}});
+$('#eAdd').addEventListener('click',entAdd);
+['eN','eM','eP'].forEach(k=>{const el=$('#'+k);el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();entAdd()}});el.addEventListener('input',()=>eErr(''))});
+$('#eQ').addEventListener('input',e=>{entQ=e.target.value.trim();drawEnt()});
+edlg.querySelector('.eseg').addEventListener('click',e=>{const b=e.target.closest('[data-ef]');if(!b)return;entF=b.dataset.ef;edlg.querySelectorAll('[data-ef]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawEnt()});
+$('#eClose').addEventListener('click',()=>{if(edlg.close)edlg.close();else edlg.removeAttribute('open')});
+edlg.addEventListener('close',()=>{
+ if(edlg.open)return;
+ entReadSeq++;entCur=null;entEd=null;entArm=null;entRows=[];
+ $('#eBody').replaceChildren();$('#ePop').hidden=true;$('#ePopS').textContent='';
+ ['eOldT','eInfo','eErr'].forEach(id=>$('#'+id).textContent='');
+ ['eN','eM','eP','eQ'].forEach(id=>$('#'+id).value='');
+});
+
 function syncF(){document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filter))}
 $('#rows').addEventListener('click',e=>{const r=e.target.closest('[data-go]');if(!r)return;goTab(+r.dataset.go-1,false);$('#tabs').scrollIntoView({behavior:'smooth',block:'start'})});
 {const m=/^#tahap-([1-6])$/.exec(location.hash);if(m)tab=+m[1]-1}
@@ -474,7 +678,8 @@ function fillYears(){const y=+period.slice(0,4),cur=now.getFullYear(),from=Math.
 function syncPer(){fillYears();$('#pM').value=period.slice(5,7);$('#pY').value=period.slice(0,4)}
 function setPeriod(p){
  if(!/^\d{4}-\d{2}$/.test(p)||p===period)return;
- period=p;items={};mode='loading';errMsg='';syncPer();render();refreshAll(true);
+ if(edlg.open)edlg.close();
+ entCounts=null;period=p;items={};mode='loading';errMsg='';syncPer();render();refreshAll(true);
 }
 $('#pM').addEventListener('change',()=>setPeriod($('#pY').value+'-'+$('#pM').value));
 $('#pY').addEventListener('change',()=>setPeriod($('#pY').value+'-'+$('#pM').value));
@@ -671,9 +876,15 @@ async function refreshAll(force=false){
  const request=++loadSeq,requestedPeriod=period,version=writeVersion;
  refreshing=true;
  try{
-  const snapshot=await rpc(session?'pr_snapshot':'pr_public_dashboard',{p_period:requestedPeriod},!!session);
+  const args={p_period:requestedPeriod};
+  const [snapshot,counts]=await Promise.all([
+   rpc(session?'pr_snapshot':'pr_public_dashboard',args,!!session),
+   rpc('pr_entry_counts',args,false).catch(e=>e.code==='PGRST202'?null:undefined)
+  ]);
   if(request!==loadSeq||requestedPeriod!==period||session!==tok()||(session&&version!==writeVersion))return;
-  const serialized=JSON.stringify(snapshot);
+  if(counts!==undefined)entCounts=counts;
+  if(session)loadEnt();
+  const serialized=JSON.stringify([snapshot,entCounts]);
   if(!session){
    if(snapshot?.stages?.length!==6||!Array.isArray(snapshot.activities))throw new Error('Dashboard belum tersedia.');
    if(!force&&mode==='public'&&publicDashboard?.period===requestedPeriod&&lastSnapshot===serialized)return;
